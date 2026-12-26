@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { LogoutButton } from "@/components/auth/logout-button";
 import {
   demoActivity,
   demoEvents,
@@ -82,7 +83,7 @@ export function HomeDashboard() {
       <section className="dashboard-main">
         <header className="topbar">
           <div className="breadcrumb"><span>Workspace</span><span className="breadcrumb-slash">/</span><strong>Overview</strong></div>
-          <div className="topbar-actions"><span className="demo-pill"><span className="demo-dot" />DEMO WORKSPACE · SAMPLE DATA</span><button className="icon-button" type="button" aria-label="Notifications"><span className="notification-dot" /><Icon name="bell" size={18} /></button><div className="top-avatar">MA</div></div>
+          <div className="topbar-actions"><span className="demo-pill"><span className="demo-dot" />DEMO WORKSPACE · SAMPLE DATA</span><button className="icon-button" type="button" aria-label="Notifications"><span className="notification-dot" /><Icon name="bell" size={18} /></button><LogoutButton /><div className="top-avatar">MA</div></div>
         </header>
 
         <div className="content-wrap">

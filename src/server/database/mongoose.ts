@@ -1,11 +1,12 @@
+import dns from "node:dns";
 import mongoose from "mongoose";
 
-const uri = process.env.MONGODB_URI;
-
-if (!uri) {
-  throw new Error("MONGODB_URI is not configured");
+// Node 24 on Windows can report localhost as its DNS server even when the
+// system resolver works. Atlas mongodb+srv URIs need SRV lookups, so use
+// explicit resolvers before Mongoose asks Node to resolve the URI.
+if (process.platform === "win32" && Number(process.versions.node.split(".")[0]) >= 24) {
+  dns.setServers(["1.1.1.1", "8.8.8.8"]);
 }
-const mongoUri: string = uri;
 
 type MongooseCache = {
   connection: typeof mongoose | null;
@@ -22,6 +23,11 @@ const cache = (globalForMongoose.mongooseCache ??= {
 });
 
 export async function connectToDatabase(): Promise<typeof mongoose> {
+  const mongoUri = process.env.MONGODB_URI;
+  if (!mongoUri) {
+    throw new Error("MONGODB_URI is not configured");
+  }
+
   if (cache.connection?.connection.readyState === mongoose.ConnectionStates.connected) {
     return cache.connection;
   }
